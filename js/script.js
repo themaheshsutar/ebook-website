@@ -1,19 +1,15 @@
 function userScroll() {
   const navbar = document.querySelector('.navbar');
 
-  if (!navbar) return;
-
-  const onScroll = () => {
+  window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
-      navbar.classList.add('navbar-shrink');
+      navbar.classList.add('bg-dark');
+      navbar.classList.add('navbar-sticky');
     } else {
-      navbar.classList.remove('navbar-shrink');
+      navbar.classList.remove('bg-dark');
+      navbar.classList.remove('navbar-sticky');
     }
-  };
-
-  window.addEventListener('scroll', onScroll);
-  // run once to set initial state
-  onScroll();
+  });
 }
 
 window.addEventListener('DOMContentLoaded', userScroll);
